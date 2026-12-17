@@ -1,6 +1,7 @@
 import random
 import os
 import msvcrt
+import time
 
 
 class Maze:
@@ -116,7 +117,10 @@ class Game:
         self.ui = ConsoleUI()
 
     def play(self, maze, player):
+        start_time = time.time()
+
         while True:
+
             keys = self.controls.controls.keys()
             print(f"Ваш ход ({' | '.join(keys).upper()})")
             command = self.ui.get_key()
@@ -131,8 +135,14 @@ class Game:
                 self.ui.clear_console()
                 self.ui.print_maze(maze, player)
 
-                if player.x == (maze._width - 2) and player.y == (maze._height - 2):
-                   return ('Уровень пройден!')
+                if player.x == maze._width - 2 and player.y == maze._height - 2:
+                    elapsed_time = time.time() - start_time
+                    print('Уровень пройден!')
+                    print(f'Время прохождения: {elapsed_time:.2f} сек.')
+
+                    time.sleep(3)
+                    return 'Уровень пройден!', elapsed_time
+
 
             else:
                 print('Неизвестная команда.')
@@ -188,8 +198,9 @@ if __name__ == '__main__':
             player = Player()
             ui.print_maze(maze, player)
 
-            result = game.play(maze, player)
+            result, elapsed_time = game.play(maze, player)
             print(result)
+            print(f'Время прохождения: {elapsed_time:.2f} сек.')
 
             if result == 'Уровень пройден!':
                 completed_levels += 1
